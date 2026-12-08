@@ -1,0 +1,58 @@
+﻿Nummer;Criterium;Uitkomst;Toelichting
+1;Het veld allergeen is ingevuld wanneer een allergieregistratie aanwezig is.;MISSING;Er zijn geen allergieregistraties om te controleren.
+2;De registratie 'geen bekende allergieën' komt niet tegelijkertijd voor met een actieve allergie.;TRUE;Geen gelijktijdige tegenspraak tussen 'geen bekende allergieën' en een actieve allergie gevonden.
+3;Ieder ander handmatig ingesteld patiëntgegeven is gelijk aan de overeenkomstige waarde in de configuratie.;MISSING;Er zijn geen andere handmatig ingestelde patiëntgegevens.
+4;Iedere gebeurtenisdatum ligt binnen de begin- en einddatum van het dossier. De startdatum van een episode of medicatie en de registratiedatum van een allergie die al vóór het dossier bestonden, mogen eerder liggen.;TRUE;Alle 206 datums vallen binnen 2014-11-09 t/m 2026-11-09 (Dossierperiode in het gegenereerde dossier), op toegestane eerdere startdatums na.
+5;Het aantal gegenereerde contacten is gelijk aan het ingestelde totale aantal contacten.;TRUE;"Ingesteld: 60; gegenereerd: 60."
+6;Het aantal contacten per episode is gelijk aan het handmatig ingestelde aantal.;MISSING;Aantallen per episode zijn automatisch verdeeld.
+7;Iedere handmatig ingestelde episode is aanwezig in de gegenereerde episodelijst.;TRUE;Alle 9 ingestelde episodes zijn aanwezig.
+8;De volgorde op basis van de startdatum is gelijk aan de ingestelde episodevolgorde.;TRUE;De episodevolgorde op startdatum komt overeen met de configuratie.
+9;Iedere handmatig opgegeven allergie is aanwezig in de allergielijst.;MISSING;allergie_modus staat niet op Zelf invoeren/Manual.
+10;Iedere handmatig opgegeven laboratoriumuitslag is aanwezig in de laboratoriumtabel.;MISSING;laboratorium_modus staat niet op Zelf invoeren/Manual.
+11;Iedere handmatig opgegeven microbiologische uitslag is aanwezig in de microbiologietabel.;MISSING;microbiologie_modus staat niet op Zelf invoeren.
+12;De datum van ieder contact ligt op of na de startdatum van de gekoppelde episode.;TRUE;Geen contact ligt vóór de startdatum van de gekoppelde episode.
+13;De datum van ieder contact ligt op of vóór de einddatum van de gekoppelde afgesloten episode.;TRUE;Geen contact ligt na het einde van de gekoppelde afgesloten episode.
+14;Ieder contact staat in oplopende chronologische volgorde.;TRUE;De contacten staan in niet-afnemende chronologische volgorde.
+15;Iedere verwijsbrief heeft een briefdatum.;TRUE;Iedere verwijsbrief heeft een geldige briefdatum.
+16;Iedere specialistenbrief heeft een briefdatum.;TRUE;Iedere specialistenbrief heeft een geldige briefdatum.
+17;Iedere SEH-brief en ontslagbrief heeft een briefdatum.;MISSING;Er zijn geen brieven van het type SEH-brief of ontslagbrief.
+18;De kolom Type bevat uitsluitend Verwijsbrief, Specialistenbrief, SEH-brief of Ontslagbrief.;TRUE;Alle brieven hebben een toegestaan type.
+19;Iedere ontslagbrief heeft een SEH-brief met hetzelfde traject-ID en een eerdere of gelijke datum.;MISSING;Er zijn geen brieven van het type ontslagbrief.
+20;Bij iedere specialistenbrief is de kolom Specialisme ingevuld.;TRUE;"Bij iedere specialistenbrief is Specialisme ingevuld; de inhoud wordt niet beoordeeld."
+21;Ieder postverwerkingscontact ligt op of na de datum van een specialisten-, SEH- of ontslagbrief met dezelfde episode.;TRUE;Iedere postverwerking ligt op of na de brief, met dezelfde episode.
+22;De startdatum van iedere episode is ingevuld.;TRUE;Kolom 'Startdatum' is gevuld in alle 9 rijen.
+23;Iedere episode heeft exact één waarde in het veld episodestatus.;TRUE;Iedere episode heeft exact één status: active/actief of closed/afgesloten.
+24;Iedere episode met status Afgesloten heeft een einddatum.;TRUE;Iedere afgesloten episode heeft een einddatum.
+25;Iedere episode met status Actief heeft geen einddatum.;TRUE;Geen actieve episode heeft een einddatum.
+26;Iedere laboratoriumuitslag heeft een testnaam.;TRUE;Kolom 'Bepaling' is gevuld in alle 96 rijen.
+27;Iedere laboratoriumuitslag heeft een uitslagwaarde.;TRUE;Kolom 'Waarde' is gevuld in alle 96 rijen.
+28;Bij iedere laboratoriumuitslag is de kolom Datum ingevuld.;TRUE;Kolom 'Datum' is gevuld in alle 96 rijen.
+29;De geregistreerde eenheid is gelijk aan (een toegestane notatie van) de eenheid in de testcatalogus.;MISSING;Test niet in catalogus voor rij/rijen: 19 (Totaal IgA), 32 (Anti-CCP), 39 (Reumafactor).
+30;Iedere test waarvoor een referentie-interval verplicht is, heeft de onder- en/of bovengrens die de catalogus voor die test definieert.;MISSING;Catalogus vermeldt niet of een interval verplicht is voor rij/rijen: 2 (Ferritine: geen catalogusregel voor deze leeftijd, dit geslacht of deze eenheid), 9 (Ferritine: geen catalogusregel voor deze leeftijd, dit geslacht of deze eenheid), 14 (Ferritine: geen catalogusregel voor deze leeftijd, dit geslacht of deze eenheid), 19 (Totaal IgA), 24 (Ferritine: geen catalogusregel voor deze leeftijd, dit geslacht of deze eenheid), 32 (Anti-CCP), 39 (Reumafactor).
+31;De ondergrens van het referentie-interval is kleiner dan de bovengrens.;TRUE;Bij alle tweezijdige intervallen is de ondergrens kleiner dan de bovengrens.
+32;Het referentie-interval is gelijk aan het interval in de referentietabel voor test, eenheid, leeftijdscategorie (op de labdatum) en geslacht.;MISSING;"Niet toetsbaar: rij 2 (Ferritine): geen passende catalogusregel; rij 9 (Ferritine): geen passende catalogusregel; rij 14 (Ferritine): geen passende catalogusregel; rij 19 (Totaal IgA): geen passende catalogusregel; rij 24 (Ferritine): geen passende catalogusregel; rij 32 (Anti-CCP): geen passende catalogusregel; rij 39 (Reumafactor): geen passende catalogusregel."
+33;Dezelfde test komt binnen één aanvraag niet met verschillende uitslagwaarden voor, tenzij een afzonderlijk afnametijdstip of herhaalde-meting-ID aanwezig is.;TRUE;Geen onverklaard verschillende waarden voor dezelfde test binnen één aanvraag gevonden.
+34;Iedere numerieke laboratoriumuitslag binnen het LESA-referentie-interval is als 'Normaal' gemarkeerd en iedere uitslag daarbuiten als 'Laag' of 'Hoog'.;MISSING;"Niet toetsbaar: rij 2 (Ferritine): geen passende catalogusregel (naam/eenheid/leeftijd/geslacht); rij 9 (Ferritine): geen passende catalogusregel (naam/eenheid/leeftijd/geslacht); rij 14 (Ferritine): geen passende catalogusregel (naam/eenheid/leeftijd/geslacht); rij 19 (Totaal IgA): geen passende catalogusregel (naam/eenheid/leeftijd/geslacht); rij 24 (Ferritine): geen passende catalogusregel (naam/eenheid/leeftijd/geslacht); rij 32 (Anti-CCP): geen passende catalogusregel (naam/eenheid/leeftijd/geslacht); rij 39 (Reumafactor): geen passende catalogusregel (naam/eenheid/leeftijd/geslacht). Buiten LESA-referentie: 13 (Hb 6,7 (7,5-10 mmol/L); IJzer 5 (10-25 umol/L); MCV 72 (80-100 fL); Hb 7,0 (7,5-10 mmol/L); MCV 75 (80-100 fL); Hb 6,9 (7,5-10 mmol/L); IJzer 6 (10-25 umol/L); MCV 74 (80-100 fL); tTG-IgA 86 (< 7 kU/L); tTG-IgA 12 (< 7 kU/L); BSE 42 (< 20 mm/uur); CRP 28 (< 10 mg/L); Trombocyten 438 (150-400 x10^9/L)). 33 uitslag(en) zonder vast LESA-interval overgeslagen."
+35;Iedere medicatieregel heeft een startdatum.;TRUE;Kolom 'Startdatum' is gevuld in alle 16 rijen.
+36;Iedere ingevulde einddatum ligt op of na de startdatum van de medicatie.;TRUE;Alle ingevulde einddatums liggen op of na de startdatum.
+37;Iedere medicatieregel met status Gestopt heeft een einddatum.;TRUE;Iedere gestopte medicatieregel heeft een einddatum.
+38;Iedere eenmalige medicatie heeft een vastgelegde einddatum.;TRUE;Iedere eenmalige medicatie heeft een toedienings- of einddatum.
+39;De indicatie van een medicatieregel noemt geen episode die pas na de startdatum van die regel begint.;TRUE;"16 indicaties met episodenaam gecontroleerd; geen indicatie loopt vooruit op de episode."
+40;Bij iedere microbiologische uitslag is de kolom Episode ingevuld.;MISSING;Er zijn geen microbiologische uitslagen om te controleren.
+41;Iedere microbiologische uitslag heeft een geregistreerd materiaal.;MISSING;Er zijn geen microbiologische uitslagen om te controleren.
+42;Bij iedere microbiologische uitslag zijn de afnamedatum en de datum van de uitslag ingevuld.;MISSING;Er zijn geen microbiologische uitslagen.
+43;Iedere microbiologische uitslag heeft als uitslag Positief, Negatief of Gemengde flora.;MISSING;Er zijn geen microbiologische uitslagen.
+44;Bij iedere positieve microbiologische uitslag is een verwekker ingevuld.;MISSING;Er zijn geen positieve microbiologische uitslagen.
+45;Bij een negatieve kweek of gemengde flora is geen verwekker ingevuld.;MISSING;Er zijn geen microbiologische uitslagen.
+46;De afnamedatum ligt op of vóór de datum van de uitslag.;MISSING;Er zijn geen microbiologische uitslagen.
+47;Een antibiogram komt alleen voor bij een positieve kweek.;MISSING;Er zijn geen microbiologische uitslagen.
+48;Het antibiogram bevat per antibioticum uitsluitend de waarde S, I of R.;MISSING;Er zijn geen microbiologische uitslagen.
+49;Een antibioticum dat na de microbiologische uitslag wordt gestart of voortgezet, is in het antibiogram van die uitslag niet als resistent (R) gerapporteerd.;MISSING;Er is geen antibiogram met een resistent middel.
+50;Iedere SOEP-notitie verwijst naar een episode die in de episodelijst van het dossier voorkomt.;TRUE;Iedere SOEP-notitie verwijst naar een bestaande episode.
+51;Iedere in de O genoemde meting van bloeddruk, pols, temperatuur, saturatie of gewicht heeft een getal als waarde.;TRUE;Alle 55 genoemde metingen in de O hebben een getal.
+52;Alle verplichte tabbladen en kolommen zijn aanwezig met exact de verwachte namen.;TRUE;Alle vooraf vastgestelde tabbladen en kolomnamen zijn aanwezig.
+53;Iedere vitale parameter verwijst naar een bestaand contact met dezelfde datum, en de waarde komt voor in de O van dat contact.;TRUE;Alle 68 vitale parameters horen bij een contact en staan in de O.
+54;De tekst bevat geen tekens uit de vooraf vastgestelde lijst met beschadigde of ongeldige tekencodering.;TRUE;Geen vooraf vastgesteld foutpatroon gevonden.
+55;De tekst bevat geen patroon uit de vooraf vastgestelde lijst met placeholders, zoals [naam], {{datum}} of <patient>.;TRUE;Geen vooraf vastgesteld foutpatroon gevonden.
+56;De tekst bevat geen patroon uit de vooraf vastgestelde lijst met interne prompts of modelinstructies.;TRUE;Geen vooraf vastgesteld foutpatroon gevonden.
+57;De tekst bevat geen patroon uit de vooraf vastgestelde lijst met programmeercode of technische foutmeldingen.;TRUE;Geen vooraf vastgesteld foutpatroon gevonden.

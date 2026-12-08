@@ -1,0 +1,56 @@
+# Synthetic longitudinal Dutch general practice records
+
+This repository contains the code, settings and output of a master's thesis on generating synthetic longitudinal Dutch general practice (GP) records with a large language model (GPT-5.6).
+
+The records were generated from a patient configuration. Their quality was assessed with technical checks, an LLM-based assessment and face validity by a GP in training. After one automated repair round, documentation noise was added. The final records were tested in a question answering benchmark.
+
+**All records are synthetic. No real patient data were used.**
+
+## Folders
+
+| Folder | Contents |
+|---|---|
+| `Final 10 records/` | The ten final records |
+| `Before repair round/` | The records before the automated repair round |
+| `Documentation noise logs/` | All changes made by the documentation noise module |
+| `Evaluation framework results/` | Results of the technical checks and the LLM-based assessment |
+
+## Files
+
+| File | Description |
+|---|---|
+| `patient_settings_1.xlsx` – `patient_settings_10.xlsx` | Patient configuration for each record |
+| `generate_soep_epd_zonder_ruis.py` | Generates the records (one-shot pipeline) |
+| `generate_soep_epd_meerdere_agents_zonder_checks.py` | Generates the records (multi-agent pipeline) |
+| `quality_checks_complete.py` | Technical checks |
+| `LESA_referentiewaarden.xlsx` | Laboratory reference values used in the technical checks |
+| `llm_checks.py` | LLM-based assessment |
+| `Checklist_compleet.xlsx` | All assessment criteria |
+| `verbeter_dossiers.py` | Automated repair of failed criteria |
+| `verbeter_cyclus.py` | Runs the repair round: LLM-based assessment, repair and reassessment |
+| `voeg_ruis_toe.py` | Adds documentation noise to the records |
+| `ruis_settings.xlsx` | Settings for the documentation noise module |
+| `beschrijvende_statistiek.py` | Calculates the descriptive statistics |
+| `beschrijvende_statistiek.xlsx` | Output of the descriptive statistics |
+| `Benchmark_questions.xlsx` | Benchmark questions, reference answers, model answers and scores |
+
+## Order of use
+
+1. Fill in a patient configuration (`patient_settings_*.xlsx`).
+2. Generate the record with the one-shot or multi-agent pipeline.
+3. Run the technical checks (`quality_checks_complete.py`).
+4. Run the repair round (`verbeter_cyclus.py`). This script runs the LLM-based assessment (`llm_checks.py`) or uses an existing result of it. It then repairs failed criteria (`verbeter_dossiers.py`) and assesses the records again.
+5. Add documentation noise (`voeg_ruis_toe.py`).
+
+## Requirements
+
+- Python 3.14
+- An OpenAI API key (the scripts ask for it when they start)
+
+## Citation
+
+If you use this code or these records, please cite the thesis:
+
+Nguyen V. A customizable LLM-based method for generating synthetic longitudinal Dutch general practice records. Master's thesis, Erasmus University Rotterdam, 2026.
+
+Supervisors: Yannick ter Heerdt and Reinier van Linschoten
