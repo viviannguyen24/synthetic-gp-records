@@ -11,7 +11,7 @@ The records were generated from a patient configuration. Their quality was asses
 | Folder | Contents |
 |---|---|
 | `Final 10 records/` | The ten final records |
-| `PILOT/` | The pilot records of both pipelines, their documentation noise logs and the results of the technical checks and LLM-based assessment. |
+| `PILOT/` | The pilot records of both pipelines, their documentation noise logs and the results of the technical checks and LLM-based assessment. The pilot records were generated with an earlier version of the code. The prompt was adjusted after the pilot. |
 | `Records before repair round/` | The records before the automated repair round, with the results of the first LLM-based assessment. The technical checks were only applied to the final records. |
 | `Documentation noise logs/` | All changes made by the documentation noise module |
 | `Evaluation framework results/` | Results of the technical checks and the LLM-based assessment |
@@ -22,7 +22,7 @@ The records were generated from a patient configuration. Their quality was asses
 |---|---|
 | `patient_settings_1.xlsx` – `patient_settings_10.xlsx` | Patient configuration for each record |
 | `generate_soep_epd_zonder_ruis.py` | Generates the records (one-shot pipeline) |
-| `generate_soep_epd_meerdere_agents_zonder_checks.py` | Generates the records (multi-agent pipeline) |
+| `generate_soep_epd_meerdere_agents_zonder_checks.py` | Generates the records (multi-agent pipeline, used in the pilot only) |
 | `quality_checks_complete.py` | Technical checks |
 | `LESA_referentiewaarden.xlsx` | Laboratory reference values used in the technical checks |
 | `llm_checks.py` | LLM-based assessment |
@@ -38,7 +38,7 @@ The records were generated from a patient configuration. Their quality was asses
 ## Order of use
 
 1. Fill in a patient configuration (`patient_settings_*.xlsx`).
-2. Generate the record with the one-shot or multi-agent pipeline.
+2. Generate the record with the one-shot pipeline: `python generate_soep_epd_zonder_ruis.py --instellingen patient_settings_1.xlsx`.
 3. Run the repair round (`verbeter_cyclus.py`). This script runs the LLM-based assessment (`llm_checks.py`) or uses an existing result of it. It then repairs failed criteria (`verbeter_dossiers.py`) and assesses the records again.
 4. Run the technical checks on the repaired records (`quality_checks_complete.py`).
 5. Add documentation noise (`voeg_ruis_toe.py`).
@@ -46,7 +46,8 @@ The records were generated from a patient configuration. Their quality was asses
 ## Requirements
 
 - Python 3.14
-- An OpenAI API key, set as the environment variable `OPENAI_API_KEY`
+- Python packages: `pandas`, `openpyxl`, `pydantic`, `openai` (and `openai-agents` for the multi-agent pipeline of the pilot)
+- An OpenAI API key. The scripts ask for the key when they start. Paste it in the terminal and press Enter. The key is not saved.
 
 ## Citation
 
