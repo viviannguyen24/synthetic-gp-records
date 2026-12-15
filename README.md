@@ -11,7 +11,8 @@ The records were generated from a patient configuration. Their quality was asses
 | Folder | Contents |
 |---|---|
 | `Final 10 records/` | The ten final records |
-| `Before repair round/` | The records before the automated repair round |
+| `PILOT/` | The pilot records of both pipelines, their documentation noise logs and the results of the technical checks and LLM-based assessment. |
+| `Records before repair round/` | The records before the automated repair round, with the results of the first LLM-based assessment. The technical checks were only applied to the final records. |
 | `Documentation noise logs/` | All changes made by the documentation noise module |
 | `Evaluation framework results/` | Results of the technical checks and the LLM-based assessment |
 
@@ -32,20 +33,20 @@ The records were generated from a patient configuration. Their quality was asses
 | `ruis_settings.xlsx` | Settings for the documentation noise module |
 | `beschrijvende_statistiek.py` | Calculates the descriptive statistics |
 | `beschrijvende_statistiek.xlsx` | Output of the descriptive statistics |
-| `Benchmark_questions.xlsx` | Benchmark questions, reference answers, model answers and scores |
+| `Benchmark.xlsx` | Benchmark questions, reference answers, model answers and scores |
 
 ## Order of use
 
 1. Fill in a patient configuration (`patient_settings_*.xlsx`).
 2. Generate the record with the one-shot or multi-agent pipeline.
-3. Run the technical checks (`quality_checks_complete.py`).
-4. Run the repair round (`verbeter_cyclus.py`). This script runs the LLM-based assessment (`llm_checks.py`) or uses an existing result of it. It then repairs failed criteria (`verbeter_dossiers.py`) and assesses the records again.
+3. Run the repair round (`verbeter_cyclus.py`). This script runs the LLM-based assessment (`llm_checks.py`) or uses an existing result of it. It then repairs failed criteria (`verbeter_dossiers.py`) and assesses the records again.
+4. Run the technical checks on the repaired records (`quality_checks_complete.py`).
 5. Add documentation noise (`voeg_ruis_toe.py`).
 
 ## Requirements
 
 - Python 3.14
-- An OpenAI API key (the scripts ask for it when they start)
+- An OpenAI API key, set as the environment variable `OPENAI_API_KEY`
 
 ## Citation
 
